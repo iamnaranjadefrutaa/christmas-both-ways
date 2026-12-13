@@ -1,7 +1,7 @@
 /* ── Fonts ──────────────────────────────────────────────
    Latin: Myriad Pro if the device already has it, otherwise Source Sans 3 (Adobe, OFL — a free Myriad-family humanist sans, self-hosted).
    Korean: Apple SD Gothic Neo on Apple devices → Pretendard (CDN) → system. */
-@font-face{font-family:"Source Sans 3 Web";font-weight:300;font-style:normal;font-display:swap;src:url(../assets/fonts/source-sans-3-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3 Web";font-weight:500;font-style:normal;font-display:swap;src:url(../assets/fonts/source-sans-3-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Source Sans 3 Web";font-weight:400;font-style:normal;font-display:swap;src:url(../assets/fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Source Sans 3 Web";font-weight:600;font-style:normal;font-display:swap;src:url(../assets/fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
 
@@ -23,3 +23,6 @@ html.lock,html.lock body{height:100%;overflow:hidden}
 /* Player stays laid out (so the iPod can fly to its exact spot) but hidden until the unboxing hands over. */
 body:not(.is-player) #page{visibility:hidden}
 body.is-player #page{visibility:visible}
+
+/* reads the safe-area insets for JS centring */
+#saProbe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}

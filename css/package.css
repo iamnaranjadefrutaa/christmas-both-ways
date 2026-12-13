@@ -24,8 +24,9 @@ body.is-package #package,body.is-unboxing #package{display:block}
 #cam .base-wall{background-color:#f4f4f2}
 
 /* printed side text (silver ink) */
-#cam .side-print{position:absolute;left:14%;bottom:20%;font-family:var(--latin);font-weight:300;letter-spacing:-.02em;line-height:1;white-space:nowrap;
-  color:#b4b6b9;background:linear-gradient(180deg,#c9cbce,#9c9ea2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#cam .side-print{position:absolute;left:14%;bottom:20%;font-family:var(--latin);font-weight:400;letter-spacing:-.025em;line-height:1;white-space:nowrap;
+  /* silver ink on matte stock: a bit more contrast, never black */
+  color:#9a9ca0;background:linear-gradient(180deg,#b3b5b9 0%,#8b8e92 55%,#9fa1a5 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #cam .badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font-family:var(--latin);font-weight:400;white-space:nowrap;
   color:#a7a9ac;border:1px solid #c3c5c8;border-radius:.35em;padding:.18em .5em .14em;line-height:1}
 
@@ -53,7 +54,7 @@ body.is-package #package,body.is-unboxing #package{display:block}
   background:linear-gradient(162deg,rgba(255,255,255,.10) 0,rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 41%),linear-gradient(180deg,#1a1b1d,#0c0c0d)}
 
 /* hint under the box */
-.knock-hint{position:absolute;left:0;right:0;top:var(--hintY,76%);margin:0;text-align:center;font:400 13px/1.4 var(--ko);letter-spacing:-.01em;color:var(--mute);opacity:0;pointer-events:none}
+.knock-hint{position:absolute;left:0;right:0;top:var(--hintY,76%);margin:0;text-align:center;font:400 clamp(14px,3.8vw,15px)/1.4 var(--ko);letter-spacing:-.015em;color:#6e6e73;opacity:0;pointer-events:none}
 
 /* fallback when CSS 3D is unavailable: show the lid as a flat print */
 body.flat #cam .f{display:none}

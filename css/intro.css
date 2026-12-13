@@ -1,10 +1,13 @@
 /* ───────── Scene 01 · Christmas Intro ───────── */
-#intro{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;padding:0 24px;cursor:default}
+#intro{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;cursor:default;
+  padding:env(safe-area-inset-top) calc(env(safe-area-inset-right) + 24px) env(safe-area-inset-bottom) calc(env(safe-area-inset-left) + 24px)}
 body:not(.is-intro) #intro{display:none}
 
 .intro-title{
-  margin:0;font-family:var(--latin);font-weight:400;
-  font-size:clamp(38px,10.4vw,76px);line-height:1;letter-spacing:-.028em;color:var(--ink);
+  margin:0;font-family:var(--latin);font-weight:500;
+  font-size:clamp(38px,10.4vw,76px);line-height:1;letter-spacing:-.03em;
+  /* optical centre: the hat adds visual weight above, so nudge the line down a hair */
+  transform:translateY(.04em);color:var(--ink);
   white-space:nowrap;opacity:0;will-change:opacity,transform,filter;
   font-kerning:normal;font-feature-settings:"kern","liga";
 }
@@ -15,7 +18,7 @@ body:not(.is-intro) #intro{display:none}
 .hat{
   position:absolute;
   /* x-height of the font = top of the s; the fur brim overlaps it slightly, like it's really resting there */
-  bottom:calc(1ex - .1em);left:0;
-  width:.8em;height:auto;transform:translateX(-47%) rotate(-10deg);transform-origin:50% 92%;
+  bottom:calc(1ex - .085em);left:0;
+  width:.71em;height:auto;transform:translateX(-50%) rotate(-7deg);transform-origin:50% 86%;opacity:0;will-change:opacity,transform;
   overflow:visible;pointer-events:none;
 }

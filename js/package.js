@@ -110,23 +110,59 @@ window.Package = (() => {
     els.lid.querySelectorAll('.f').forEach(e => e.dataset.part = 'lid');
   }
 
+  // Box + hint are one group, centred in the visible area (inside the safe areas).
+  // The box's projected bounds are measured, so the centring is exact whatever the screen.
+  const HINT_GAP = () => clamp(innerHeight * .035, 20, 36);
   function layout() {
     const vw = innerWidth, vh = innerHeight;
+    const sa = safeAreas();
+    const availH = vh - sa.top - sa.bottom;
     // fit the three-quarter view: its footprint is about the box diagonal wide and ~1.25W tall
-    u = clamp(Math.min(vw * .84 / 178, vh * .5 / 150), 1.5, 2.7);
+    u = clamp(Math.min(vw * .84 / 178, availH * .46 / 150), 1.5, 2.7);
     P = Math.max(1200, Math.min(2200, vh * 2));
-    cy = Math.round(vh * .45);
+    if (state === 'opening' || state === 'done') { faces.forEach(place); if (podEl) sizePod(); apply(); return; }
+    setCy(sa.top + availH / 2);
+    const sp = $('#cam .side-print'); if (sp) sp.style.fontSize = (BOX.H * BOX.lidWall * u * .42) + 'px';
+    const bg = $('#cam .badge'); if (bg) bg.style.fontSize = (BOX.H * BOX.lidWall * u * .15) + 'px';
+    $('#cam').style.setProperty('--u', u + 'px');
+    if (els.recess) { els.recess.style.width = (BOX.W * BOX.podW + 3) * u + 'px'; els.recess.style.height = (BOX.W * BOX.podW / liveCloneAspect + 3) * u + 'px'; }
+    faces.forEach(place);
+    if (podEl) sizePod();
+    // measure at the resting pose, then shift so [box + gap + hint] sits in the middle
+    const keep = { z: pose.z, shake: pose.shake, rx: pose.rx, rz: pose.rz };
+    Object.assign(pose, { z: 0, shake: 0, rx: POSE0.rx, rz: POSE0.rz }); apply();
+    const b = boxBounds();
+    Object.assign(pose, keep); apply();
+    const hint = document.getElementById('knockHint');
+    const hintH = hint.offsetHeight || 20, gap = HINT_GAP();
+    const groupH = (b.bottom - b.top) + gap + hintH;
+    const top = sa.top + (availH - groupH) / 2;
+    const shift = top - b.top;
+    setCy(cy + shift);
+    hint.style.setProperty('--hintY', (b.bottom + shift + gap) + 'px');
+    apply();
+  }
+  function setCy(v) {
+    cy = Math.round(v);
     const st = $('#stage').style;
     st.setProperty('--persp', P + 'px'); st.setProperty('--cy', cy + 'px');
     $('#cam').style.setProperty('--cy', cy + 'px');
-    $('#cam').style.setProperty('--u', u + 'px');
-    document.getElementById('knockHint').style.setProperty('--hintY', (cy + 96 * u * .95 + 28) + 'px');
-    faces.forEach(place);
-    const sp = $('#cam .side-print'); if (sp) sp.style.fontSize = (BOX.H * BOX.lidWall * u * .42) + 'px';
-    const bg = $('#cam .badge'); if (bg) bg.style.fontSize = (BOX.H * BOX.lidWall * u * .15) + 'px';
-    if (els.recess) { els.recess.style.width = (BOX.W * BOX.podW + 3) * u + 'px'; els.recess.style.height = (BOX.W * BOX.podW / liveCloneAspect + 3) * u + 'px'; }
-    if (podEl) sizePod();
-    apply();
+  }
+  function boxBounds() {
+    let t = Infinity, b = -Infinity;
+    for (const f of faces) {
+      if (f.noShade || f.el.dataset.part === 'pod') continue;
+      const r = f.el.getBoundingClientRect();
+      if (!r.height) continue;
+      t = Math.min(t, r.top); b = Math.max(b, r.bottom);
+    }
+    return { top: t, bottom: b };
+  }
+  function safeAreas() {
+    const probe = document.getElementById('saProbe');
+    if (!probe) return { top: 0, bottom: 0 };
+    const cs = getComputedStyle(probe);
+    return { top: parseFloat(cs.paddingTop) || 0, bottom: parseFloat(cs.paddingBottom) || 0 };
   }
 
   /* ───── per-frame state → transforms + light ───── */
@@ -329,14 +365,17 @@ window.Package = (() => {
     flat = !(window.CSS && CSS.supports && (CSS.supports('transform-style', 'preserve-3d') || CSS.supports('-webkit-transform-style', 'preserve-3d')));
     if (flat) document.body.classList.add('flat');
     liveCloneAspect = (() => { const r = window.App.livePod.getBoundingClientRect(); return r.width / r.height || .6; })();
+    $('#knockHint').textContent = C.copy.knockHint;
+    packOp = 0;
+    document.body.classList.add('is-package');   // must be visible to measure
     build(); layout();
     addEventListener('resize', layout);
+    if (window.visualViewport) visualViewport.addEventListener('resize', layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     $('#stage').addEventListener('pointerdown', onPointer);
     $('#package').addEventListener('touchmove', e => e.preventDefault(), { passive: false });
-    $('#knockHint').textContent = C.copy.knockHint;
-    document.body.classList.add('is-package');
     // box arrives: fades in while settling down onto the table
-    packOp = 0; apply();
+    apply();
     const rm = reduced();
     await tween(T.boxIn, k => {
       packOp = k;
@@ -350,6 +389,7 @@ window.Package = (() => {
 
   function teardown() {
     removeEventListener('resize', layout);
+    if (window.visualViewport) visualViewport.removeEventListener('resize', layout);
     document.body.classList.remove('is-package', 'is-unboxing');
     $('#cam').innerHTML = '';
   }

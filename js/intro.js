@@ -62,24 +62,34 @@ window.Intro = (() => {
   async function play() {
     const el = build();
     // wait for the Latin font (max 1.2s) so the type never swaps mid-animation
-    try { await Promise.race([document.fonts.load('400 40px "Source Sans 3 Web"'), wait(1200)]); } catch (e) {}
+    try { await Promise.race([document.fonts.load('500 40px "Source Sans 3 Web"'), wait(1200)]); } catch (e) {}
     placeHat(el);
     let skip = false;
     const intro = document.getElementById('intro');
     const onTap = () => { skip = true; };
     intro.addEventListener('pointerdown', onTap, { once: true });
     const rm = reduced();
-    await tween(T.introIn, k => {
+    const hat = el.querySelector('.hat');
+    const hatBase = 'translateX(-50%) rotate(-7deg)';
+    // 1) the words
+    const words = tween(T.introIn, k => {
       el.style.opacity = k;
-      if (!rm) { el.style.transform = `translateY(${lerp(10, 0, k)}px)`; el.style.filter = `blur(${lerp(5, 0, k)}px)`; }
+      if (!rm) { el.style.transform = `translateY(calc(.04em + ${lerp(10, 0, k)}px))`; el.style.filter = `blur(${lerp(5, 0, k)}px)`; }
     }, ease.out);
+    // 2) then the hat settles onto the s, as if just placed there
+    const hatDrop = hat ? wait(T.hatDelay).then(() => tween(T.hatIn, k => {
+      hat.style.opacity = Math.min(1, k * 1.6);
+      hat.style.transform = rm ? hatBase : `${hatBase} translateY(${lerp(-.18, 0, k)}em) rotate(${lerp(-6, 0, k)}deg)`;
+    }, ease.soft)) : Promise.resolve();
+    await Promise.all([words, hatDrop]);
     el.style.filter = '';
+    if (hat) hat.style.transform = hatBase;
     // hold (a tap skips ahead)
-    const t0 = performance.now();
-    while (!skip && performance.now() - t0 < XU.dur(T.introHold)) await wait(50);
+    const t0 = performance.now(), hold = T.introHold - Math.max(0, T.hatDelay + T.hatIn - T.introIn);
+    while (!skip && performance.now() - t0 < XU.dur(hold)) await wait(50);
     await tween(skip ? T.introOut * .6 : T.introOut, k => {
       el.style.opacity = 1 - k;
-      if (!rm) el.style.transform = `translateY(${lerp(0, -4, k)}px)`;
+      if (!rm) el.style.transform = `translateY(calc(.04em - ${lerp(0, 4, k)}px))`;
     }, ease.inOut);
     intro.removeEventListener('pointerdown', onTap);
   }

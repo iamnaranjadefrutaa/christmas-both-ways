@@ -1,37 +1,56 @@
 /* ───────── Scene 05–06 · page around the player (player hardware itself is untouched in player/player.css) ───────── */
 
-/* Player screen: first viewport. The page scrolls below it to the letter. */
-#app{height:auto;min-height:100vh;min-height:100svh}
-/* Same responsive formula as the original, with room for the Korean copy and two-line hint + safe areas. */
-#pod{--W:min(296px,72vw,calc((100svh - 236px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.59))}
-.vb #pod{--W:min(296px,72vw,calc((100svh - 236px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.6087))}
+/* ───────── Player screen ─────────
+   Copy + iPod + hint form one group, centred in the visible area between the browser bars.
+   svh (smallest viewport) keeps the iPod size steady when Safari's bars collapse on scroll. */
+#app{
+  height:auto;min-height:100vh;min-height:100svh;
+  gap:clamp(16px,3.2svh,30px);
+  padding:calc(env(safe-area-inset-top) + clamp(20px,4.5svh,44px)) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + clamp(20px,4.5svh,44px)) calc(env(safe-area-inset-left) + 20px);
+}
+/* iPod size: what is left after copy, hint, gaps and padding — ratio stays locked by aspect-ratio */
+#pod{--W:min(300px,70vw,calc((100svh - 252px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.59))}
+.vb #pod{--W:min(300px,70vw,calc((100svh - 252px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.6087))}
+@supports not (height:100svh){
+  #pod{--W:min(300px,70vw,calc((100vh - 252px)*.59))}
+  .vb #pod{--W:min(300px,70vw,calc((100vh - 252px)*.6087))}
+}
 
-#app header h1{font-family:var(--mix);font-size:clamp(20px,5.6vw,24px);font-weight:600;letter-spacing:-.025em;line-height:1.25;color:var(--ink)}
-#app header p{font-family:var(--mix);margin-top:6px;font-size:14px;font-weight:400;letter-spacing:-.01em;color:var(--mute)}
+#app header{text-align:center}
+#app header h1{font-family:var(--mix);font-size:clamp(22px,6.2vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.2;color:var(--ink);word-break:keep-all}
+#app header p{font-family:var(--mix);margin:clamp(5px,1.2svh,8px) 0 0;font-size:clamp(14px,3.9vw,16px);font-weight:400;letter-spacing:-.015em;line-height:1.35;color:var(--mute);word-break:keep-all}
 
-/* hint: wheel guide, later replaced by the letter cue */
-.hint{font-family:var(--ko);font-size:12.5px;letter-spacing:-.01em;line-height:1.35;align-items:center;justify-content:center;position:relative;min-height:34px}
-.hint .hint-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left;transition:opacity .6s ease}
-.hint small{font-size:11.5px;color:var(--faint)}
-.hint .cue{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);align-items:center;text-align:center;opacity:0;pointer-events:none}
+/* hint: centred on the same axis as everything else; the wheel icon hangs to the left of the text */
+.hint{display:block;position:relative;font-family:var(--ko);font-size:clamp(12.5px,3.4vw,13.5px);letter-spacing:-.015em;line-height:1.45;color:var(--mute);text-align:center;min-height:38px}
+.hint .hint-text{display:inline-flex;flex-direction:column;align-items:center;position:relative;transition:opacity .6s ease}
+.hint .hint-text svg{position:absolute;right:calc(100% + 7px);top:.12em;width:15px;height:15px}
+.hint small{font-size:.92em;color:var(--faint)}
+.hint .cue{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;opacity:0;pointer-events:none}
 .hint .cue::after{content:"";display:block;width:1px;height:14px;margin:6px auto 0;background:linear-gradient(180deg,var(--faint),rgba(161,161,166,0))}
-.hint.show-cue > svg,.hint.show-cue .hint-text:not(.cue){opacity:0}
+.hint.show-cue .hint-text:not(.cue){opacity:0}
 .hint.show-cue .cue{opacity:1}
-.hint > svg{transition:opacity .6s ease}
 .hint.cue-read .cue{opacity:0}
 
-/* ───────── Letter ───────── */
-#letter{padding:clamp(80px,16vh,160px) 28px clamp(72px,14vh,140px);display:flex;justify-content:center}
-.letter-inner{max-width:420px;text-align:center}
-#letter p{margin:0;font-family:var(--mix);font-size:clamp(17px,4.6vw,20px);font-weight:400;line-height:1.6;letter-spacing:-.02em;color:#3a3a3c}
-#letter p.strong{font-size:clamp(26px,7.4vw,34px);font-weight:600;line-height:1.3;letter-spacing:-.035em;color:var(--ink)}
-#letter p.gap{height:1.4em}
-#letter .ln{opacity:0;transform:translateY(14px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+/* ───────── Letter ─────────
+   A personal card, not a slide: modest sizes, tight paragraphs, one centred group. */
+#letter{
+  min-height:calc(100svh - 132px - env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(48px,10svh,96px) calc(env(safe-area-inset-right) + 32px) clamp(32px,6svh,56px) calc(env(safe-area-inset-left) + 32px);
+}
+@supports not (height:100svh){#letter{min-height:calc(100vh - 132px)}}
+.letter-inner{max-width:340px;text-align:center}
+#letter p{margin:0;font-family:var(--mix);font-size:clamp(15px,4.1vw,17px);font-weight:400;line-height:1.7;letter-spacing:-.02em;color:#424245;word-break:keep-all;text-wrap:balance}
+#letter p.strong{font-size:clamp(21px,5.9vw,25px);font-weight:600;line-height:1.35;letter-spacing:-.03em;color:var(--ink)}
+#letter p.latin{font-family:var(--latin);font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+#letter p.sign{margin-top:.15em;font-size:clamp(12.5px,3.4vw,13.5px);color:var(--mute);letter-spacing:0}
+#letter p.gap{height:.95em}
+#letter .ln{opacity:0;transform:translateY(10px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
 #letter .ln.in{opacity:1;transform:none}
 
 /* ───────── Footer ───────── */
-#footer{padding:24px 24px calc(env(safe-area-inset-bottom) + 40px);text-align:center;border-top:1px solid #f0f0f2;margin:0 auto;max-width:520px}
-#footer p{margin:0;font-family:var(--mix);font-size:12px;line-height:1.7;color:var(--mute);letter-spacing:-.005em}
-#footer p.disc{margin-top:10px;font-size:10.5px;color:var(--faint)}
+#footer{padding:8px 24px calc(env(safe-area-inset-bottom) + 36px);text-align:center;margin:0 auto;max-width:520px}
+#footer p{margin:0;font-family:var(--mix);font-size:11.5px;line-height:1.65;color:var(--faint);letter-spacing:0}
+#footer p.disc{margin-top:8px;font-size:10.5px;color:#b8b8bd;word-break:keep-all}
 
 @media (prefers-reduced-motion:reduce){#letter .ln{opacity:1;transform:none}}

@@ -12,7 +12,7 @@ window.Letter = (() => {
       const line = typeof item === 'string' ? { text: item } : item;
       const p = document.createElement('p');
       if (!line.text) { p.className = 'gap'; inner.appendChild(p); return; }
-      p.className = 'ln' + (line.strong ? ' strong' : '');
+      p.className = 'ln' + (line.strong ? ' strong' : '') + (line.sign ? ' sign' : '') + (/^[\x00-\x7F]+$/.test(line.text) && !line.sign ? ' latin' : '');
       p.textContent = line.text;
       inner.appendChild(p);
     });

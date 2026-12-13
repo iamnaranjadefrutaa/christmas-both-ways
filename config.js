@@ -16,27 +16,32 @@ window.CONFIG = {
     knockHint: '가볍게 두드려 보세요.',
 
     // Scene 05 — 플레이어 상단 카피
-    playerTitle: '당신의 주머니 속 크리스마스.',
-    playerSubtitle: '두 계절. 네 곡의 음악. 하나의 선물.',
+    playerTitle: '두 개의 메리 크리스마스',
+    playerSubtitle: '시드니와 뉴욕에서 온 캐롤송',
 
     // 클릭휠 안내 (플레이어 하단). guideSub는 작은 보조 안내, 비우면 표시하지 않음
     wheelGuide: '휠을 돌려 크리스마스를 선택하세요.',
-    wheelGuideSub: '가운데 버튼을 누르면 재생됩니다.',
+    wheelGuideSub: '가운데 버튼을 눌러 재생하세요.',
 
     // 음악이 재생되면 휠 안내 대신 나타나는 편지 안내
     letterCue: '아래에 편지가 있어요.',
 
-    // Scene 06 — 편지. 줄 단위 배열이며, strong: true 인 줄은 제목처럼 크게 표시됩니다.
-    // 빈 문자열 '' 은 문단 사이 여백입니다.
+    // Scene 06 — 편지. 한 줄씩 배열합니다.
+    //   { text, strong: true }  제목처럼 강조 (첫 문장 · 마지막 인사)
+    //   { text, sign: true }    작은 서명
+    //   ''                      문단 사이 여백
+    //   긴 줄은 화면 폭에 맞춰 단어 단위로 자연스럽게 줄바꿈됩니다.
     letter: [
-      { text: '올해도 즐거웠어.', strong: true },
+      { text: '올해도 감사했습니다!', strong: true },
       '',
-      '올해의 마지막 선물로',
-      '크리스마스를 담아봤어.',
+      '올해를 마무리하며,',
+      '마지막 선물로 두 계절의 크리스마스를 담아봤습니다.',
       '',
-      '행복한 크리스마스 보내.',
+      'Merry Christmas.',
       '',
-      { text: '내년에 보자!', strong: true }
+      { text: '내년에 봐요!', strong: true },
+      '',
+      { text: 'With love, Do yeon.', sign: true }
     ],
 
     // 푸터
@@ -83,7 +88,9 @@ window.CONFIG = {
      speed 를 바꾸면 언박싱 전체가 같은 비율로 빨라지거나 느려집니다 (1 = 기본, 0.8 = 20% 빠르게). */
   timing: {
     speed: 1,
-    introIn: 500,        // 0.0 ~ 0.5초: 등장
+    introIn: 500,        // 0.0 ~ 0.5초: 문구 등장
+    hatIn: 450,          // 0.4 ~ 0.85초: 산타 모자가 이어서 내려앉음
+    hatDelay: 380,
     introHold: 2000,     // 0.5 ~ 2.5초: 유지
     introOut: 500,       // 2.5 ~ 3.0초: 페이드아웃
     boxIn: 1100,         // 박스 등장
