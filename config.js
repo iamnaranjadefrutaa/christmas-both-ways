@@ -1,0 +1,101 @@
+/* ════════════════════════════════════════════════════════════════
+   Christmas, Both Ways — 설정 파일
+   문구 · 음원 · 이미지 · 노크 · 애니메이션 속도를 이 파일 하나에서 바꿉니다.
+   (코드 수정 없이 이 파일만 고치면 됩니다)
+   ════════════════════════════════════════════════════════════════ */
+window.CONFIG = {
+
+  /* ───── 문구 ───── */
+  copy: {
+    pageTitle: 'Merry Christmas.',
+
+    // Scene 01 — 인트로. 마지막 글자(s) 위에 산타 모자가 올라갑니다.
+    intro: 'Merry Christmas.',
+
+    // Scene 02 — 박스 아래 안내
+    knockHint: '가볍게 두드려 보세요.',
+
+    // Scene 05 — 플레이어 상단 카피
+    playerTitle: '당신의 주머니 속 크리스마스.',
+    playerSubtitle: '두 계절. 네 곡의 음악. 하나의 선물.',
+
+    // 클릭휠 안내 (플레이어 하단). guideSub는 작은 보조 안내, 비우면 표시하지 않음
+    wheelGuide: '휠을 돌려 크리스마스를 선택하세요.',
+    wheelGuideSub: '가운데 버튼을 누르면 재생됩니다.',
+
+    // 음악이 재생되면 휠 안내 대신 나타나는 편지 안내
+    letterCue: '아래에 편지가 있어요.',
+
+    // Scene 06 — 편지. 줄 단위 배열이며, strong: true 인 줄은 제목처럼 크게 표시됩니다.
+    // 빈 문자열 '' 은 문단 사이 여백입니다.
+    letter: [
+      { text: '올해도 즐거웠어.', strong: true },
+      '',
+      '올해의 마지막 선물로',
+      '크리스마스를 담아봤어.',
+      '',
+      '행복한 크리스마스 보내.',
+      '',
+      { text: '내년에 보자!', strong: true }
+    ],
+
+    // 푸터
+    footer: [
+      'Designed by Doyeon in Seoul.',
+      'Christmas 2026.'
+    ],
+    disclaimer: '개인이 만든 크리스마스 선물입니다. Apple Inc.와 관련이 없습니다.',
+
+    // 박스 측면 인쇄 문구 (긴 면 / 짧은 면 배지)
+    boxSide: 'for you',
+    boxBadge: '4 songs'
+  },
+
+  /* ───── 음원 · 앨범 ─────
+     MP3는 같은 파일명으로 덮어쓰면 코드 수정 없이 재생됩니다.
+     재생 시간은 MP3 파일에서 직접 읽어옵니다.
+     cover: 화면 표시용 가벼운 JPG (원본 PNG는 assets/covers/ 에 그대로 있습니다) */
+  artist: 'Christmas, Both Ways',
+  albums: [
+    { title: 'Winter Christmas in New York', short: 'New York', tracks: [
+      { t: 'Snow on Fifth Avenue',          src: 'audio/ny-1.mp3', cover: 'assets/covers/web/snow-on-fifth-avenue.jpg' },
+      { t: 'The Snow Came Down on Madison', src: 'audio/ny-2.mp3', cover: 'assets/covers/web/the-snow-came-down-on-madison.jpg' } ] },
+    { title: 'Summer Christmas in Sydney', short: 'Sydney', tracks: [
+      { t: 'Santa Girls in the Summer Sun', src: 'audio/au-1.mp3', cover: 'assets/covers/web/santa-girls-in-the-summer-sun.jpg' },
+      { t: 'Run This Christmas Show',       src: 'audio/au-2.mp3', cover: 'assets/covers/web/run-this-christmas-show.jpg' } ] }
+  ],
+
+  /* ───── 패키지 이미지 ───── */
+  assets: {
+    lidTop: 'assets/package/lid-top.jpg',          // 뚜껑 윗면 인쇄 (Snow on Fifth Avenue가 들어간 iPod 이미지)
+    hardware: 'assets/hardware/ipod-classic-silver.png'
+  },
+
+  /* ───── 노크 ───── */
+  knock: {
+    count: 3,            // 몇 번 두드리면 열리는지 (2 이상)
+    volume: 0.9,         // 노크 소리 크기 0 ~ 1
+    minInterval: 320,    // 연속 터치 무시 간격 (ms) — 중복 입력 방지
+    vibrate: 12          // 안드로이드 진동 길이 (ms). 0이면 끔 (iOS는 지원 안 함)
+  },
+
+  /* ───── 애니메이션 시간 (ms) ─────
+     speed 를 바꾸면 언박싱 전체가 같은 비율로 빨라지거나 느려집니다 (1 = 기본, 0.8 = 20% 빠르게). */
+  timing: {
+    speed: 1,
+    introIn: 500,        // 0.0 ~ 0.5초: 등장
+    introHold: 2000,     // 0.5 ~ 2.5초: 유지
+    introOut: 500,       // 2.5 ~ 3.0초: 페이드아웃
+    boxIn: 1100,         // 박스 등장
+    shake: 420,          // 첫 노크 흔들림
+    lidPeek: 520,        // 두 번째 노크: 뚜껑 살짝 들림
+    turn: 1300,          // 언박싱 1: 박스가 정면 쪽으로 회전
+    lidLift: 1700,       // 2: 뚜껑이 위로 분리
+    reveal: 600,         // 3: 트레이와 iPod 노출 후 잠시 멈춤
+    podRise: 1300,       // 4: iPod이 올라옴
+    packFade: 800,       // 5: 패키지가 사라짐
+    podToCenter: 900,    // 6: iPod이 플레이어 위치로 이동
+    uiIn: 800,           // 7: 카피와 안내 문구 등장
+    letterCueDelay: 6000 // 음악 재생 후 편지 안내가 나타나기까지
+  }
+};
