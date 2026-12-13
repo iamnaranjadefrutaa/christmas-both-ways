@@ -20,27 +20,31 @@ window.App = (() => {
 
   function beforeUnbox() { /* hook: nothing needed yet */ }
 
-  function handOff({ fade }) {
+  // Called once, after the package has completely left the screen.
+  // Order: package gone → iPod appears (screen already on) → copy, hint, letter fade in.
+  let handedOff = false;
+  function handOff() {
+    if (handedOff) return;
+    handedOff = true;
     const ui = [$('#app header'), $('#hint'), $('#letter'), $('#footer')];
     ui.forEach(e => e && (e.style.opacity = 0));
-    // screen starts dark like a boxed iPod, then powers on
-    const off = document.createElement('div');
-    off.className = 'lcd-off';
-    livePod.querySelector('#lcd').appendChild(off);
-    if (fade) $('#page').style.opacity = 0;
+    const pod = livePod;
+    pod.style.opacity = 0;                       // hidden before the page becomes visible: no flash
+    const rm = reduced();
+    if (!rm) { pod.style.translate = '0 14px'; pod.style.scale = '.97'; }
 
+    window.Package.teardown();                   // remove the 3D scene entirely
     document.documentElement.classList.remove('lock');
     document.body.classList.remove('is-unboxing');
     document.body.classList.add('is-player');
     scrollTo(0, 0);
-    // remove the 3D scene on the next frame, once the live player is painted in the same spot
-    requestAnimationFrame(() => requestAnimationFrame(() => window.Package.teardown()));
 
     (async () => {
-      if (fade) await tween(500, k => $('#page').style.opacity = k, ease.out);
-      await wait(180);
-      tween(700, k => off.style.opacity = 1 - k, ease.inOut).then(() => off.remove());
-      await wait(250);
+      await tween(T.podIn, k => {
+        pod.style.opacity = k;
+        if (!rm) { pod.style.translate = `0 ${(1 - k) * 14}px`; pod.style.scale = String(.97 + .03 * k); }
+      }, ease.soft);
+      pod.style.opacity = ''; pod.style.translate = ''; pod.style.scale = '';
       await tween(T.uiIn, k => ui.forEach(e => e && (e.style.opacity = k)), ease.out);
       ui.forEach(e => e && (e.style.opacity = ''));
       window.Letter.observe();
@@ -66,6 +70,7 @@ window.App = (() => {
   }
 
   async function start() {
+    try { console.info('Christmas gift build', C.build); } catch (e) {}
     fillCopy();
     // warm up what the next scenes need while the intro plays
     window.XU.loadImage(C.assets.lidTop);

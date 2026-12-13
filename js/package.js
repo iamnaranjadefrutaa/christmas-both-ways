@@ -1,7 +1,8 @@
 /* ───────── Scene 02–04 · Package · Knock · 3D Unboxing ─────────
    CSS 3D box built from independent parts:
      #lid   (top print + 4 walls)        #base (4 outer walls, rim, inner walls, tray)
-     #ipod  (clone of the live player + metal sides)   #floor (contact + ambient shadow)
+     #floor (contact + ambient shadow)
+   The live iPod player is NOT part of this scene; it appears only after the package has fully left.
    Lighting is computed per frame from each face's orientation (fixed key light, upper right).
    Knock: N-2 shakes → 1 lid peek → open (N = CONFIG.knock.count).                     */
 window.Package = (() => {
@@ -18,11 +19,9 @@ window.Package = (() => {
   let u = 2, P = 1600, cy = 0;
   const pose = { rx: POSE0.rx, rz: POSE0.rz, shake: 0, z: 0, tx: 0, ty: 0 };
   const lid = { z: 0, y: 0, tilt: 0, op: 1 };
-  const pod = { x: 0, y: 0, z: 0, op: 1, sideOp: 1, on: false };
   let packOp = 1;
   let faces = [];          // {el, n:[x,y,z], grp}
   let els = {};            // groups
-  let podEl = null, podH = 0, podW = 0, liveCloneAspect = 1;
   let knocks = 0, lastKnock = 0, busy = false, state = 'idle';
   let flat = false;
   let resolveOpened;
@@ -66,7 +65,7 @@ window.Package = (() => {
     cam.innerHTML = '';
     faces = [];
     const g = cls => { const d = document.createElement('div'); d.className = 'g ' + cls; cam.appendChild(d); return d; };
-    els.floor = g('floor-g'); els.base = g('base'); els.lid = g('lid'); els.ipod = g('ipod');
+    els.floor = g('floor-g'); els.base = g('base'); els.lid = g('lid');
     const { W, L, H, lidWall, inset } = BOX;
     const hl = H * lidWall, zl = H - hl / 2;
     const Wb = W - 2 * inset, Lb = L - 2 * inset, Hb = H - .4, th = .7, Ht = Hb - 3.2;
@@ -93,8 +92,6 @@ window.Package = (() => {
     face(els.base, 'paper inner', '+x', () => [Lb - 2 * th, ih, -Wb / 2 + th, 0, iz]);
     // tray
     const tray = face(els.base, 'paper tray', '+z', () => [Wb - 2 * th, Lb - 2 * th, 0, 0, Ht]);
-    tray.el.innerHTML = '<div class="recess"></div>';
-    els.recess = tray.el.firstChild;
     BOX.trayZ = Ht;
 
     // lid
@@ -120,14 +117,12 @@ window.Package = (() => {
     // fit the three-quarter view: its footprint is about the box diagonal wide and ~1.25W tall
     u = clamp(Math.min(vw * .84 / 178, availH * .46 / 150), 1.5, 2.7);
     P = Math.max(1200, Math.min(2200, vh * 2));
-    if (state === 'opening' || state === 'done') { faces.forEach(place); if (podEl) sizePod(); apply(); return; }
+    if (state === 'opening' || state === 'done') { faces.forEach(place); apply(); return; }
     setCy(sa.top + availH / 2);
     const sp = $('#cam .side-print'); if (sp) sp.style.fontSize = (BOX.H * BOX.lidWall * u * .42) + 'px';
     const bg = $('#cam .badge'); if (bg) bg.style.fontSize = (BOX.H * BOX.lidWall * u * .15) + 'px';
     $('#cam').style.setProperty('--u', u + 'px');
-    if (els.recess) { els.recess.style.width = (BOX.W * BOX.podW + 3) * u + 'px'; els.recess.style.height = (BOX.W * BOX.podW / liveCloneAspect + 3) * u + 'px'; }
     faces.forEach(place);
-    if (podEl) sizePod();
     // measure at the resting pose, then shift so [box + gap + hint] sits in the middle
     const keep = { z: pose.z, shake: pose.shake, rx: pose.rx, rz: pose.rz };
     Object.assign(pose, { z: 0, shake: 0, rx: POSE0.rx, rz: POSE0.rz }); apply();
@@ -151,7 +146,7 @@ window.Package = (() => {
   function boxBounds() {
     let t = Infinity, b = -Infinity;
     for (const f of faces) {
-      if (f.noShade || f.el.dataset.part === 'pod') continue;
+      if (f.noShade) continue;
       const r = f.el.getBoundingClientRect();
       if (!r.height) continue;
       t = Math.min(t, r.top); b = Math.max(b, r.bottom);
@@ -174,52 +169,15 @@ window.Package = (() => {
     const L2 = BOX.L / 2 * u, H = BOX.H * u;
     els.lid.style.transform =
       `translate3d(0,${lid.y * u}px,${lid.z * u}px) translate3d(0,${L2}px,${H}px) rotateX(${-lid.tilt}deg) translate3d(0,${-L2}px,${-H}px)`;
-    if (podEl) els.ipod.style.transform = `translate3d(${pod.x}px,${pod.y}px,${pod.z}px)`;
     for (const f of faces) {
+      const op = f.el.dataset.part === 'lid' ? packOp * lid.op : packOp;   // floor shadow fades with the box too
+      if (f._op !== op) { f.el.style.opacity = op; f._op = op; }
       if (f.noShade) continue;
       const v = toView(f.n);
       const d = Math.max(0, v[0] * LIGHT[0] + v[1] * LIGHT[1] + v[2] * LIGHT[2]);
       const sh = (f.el.classList.contains('inner') ? .10 : 0) + .27 * Math.pow(1 - d, 1.15);
       f.el.style.setProperty('--sh', sh.toFixed(3));
-      const op = f.el.dataset.part === 'lid' ? packOp * lid.op : f.el.dataset.part === 'pod' ? pod.sideOp : packOp;
-      if (f._op !== op) { f.el.style.opacity = op; f._op = op; }
     }
-  }
-
-  /* ───── the iPod inside: a clone of the live player ───── */
-  function makePod() {
-    const live = window.App.livePod;
-    const clone = live.cloneNode(true);
-    clone.classList.add('pod-clone');
-    clone.removeAttribute('aria-label');
-    clone.setAttribute('aria-hidden', 'true');
-    clone.inert = true;
-    clone.querySelectorAll('[id]').forEach(n => n.setAttribute('data-clone-of', n.id));
-    clone.querySelector('#lcd').insertAdjacentHTML('beforeend', '<div class="lcd-off"></div>');
-    els.ipod.appendChild(clone);
-    podEl = clone;
-    sizePod();
-    // metal sides (thickness ≈ 17% of width, inset by the corner radius)
-    const t = () => podW * .17 / u, r = () => podW * .07 / u, w = () => podW / u, h = () => podH / u;
-    const side = (o, spec) => { const f = face(els.ipod, 'pod-side', o, spec); f.el.dataset.part = 'pod'; place(f); };
-    side('+y', () => [w() - 2 * r(), t(), 0, h() / 2, -t() / 2]);
-    side('-y', () => [w() - 2 * r(), t(), 0, -h() / 2, -t() / 2]);
-    side('+x', () => [h() - 2 * r(), t(), w() / 2, 0, -t() / 2]);
-    side('-x', () => [h() - 2 * r(), t(), -w() / 2, 0, -t() / 2]);
-    // resting in the tray: top face sits one thickness above the tray (box coordinates; cam applies the pivot)
-    pod.x = 0; pod.y = 0; pod.sideOp = 0;
-    pod.z = (BOX.trayZ + podW * .17 / u) * u;
-  }
-  // The clone is laid out at the live player's full size and scaled down in 3D,
-  // so it stays sharp as it grows back to full size (no blurry upscaled raster).
-  function sizePod() {
-    podW = BOX.W * BOX.podW * u;
-    const fw = window.App.livePod.getBoundingClientRect().width || podW;
-    podEl.style.width = fw + 'px';
-    const fh = podEl.offsetHeight || fw / liveCloneAspect;
-    const k = podW / fw;
-    podH = fh * k;
-    podEl.style.transform = `translate3d(${-fw / 2}px,${-fh / 2}px,0) scale(${k})`;
   }
 
   /* ───── knock sound: knuckle on rigid paperboard (synthesised, no file) ───── */
@@ -316,41 +274,24 @@ window.Package = (() => {
       return finish(true);
     }
 
-    makePod(); apply();
+    // The real iPod is never rendered inside the box. The package opens and leaves completely,
+    // and only then does the live player appear (App.handOff) — one product, one moment.
     // 1) turn toward the viewer
-    const rx0 = pose.rx, rz0 = pose.rz;
-    await tween(T.turn, k => { pose.rx = lerp(rx0, POSE1.rx, k); pose.rz = lerp(rz0, POSE1.rz, k); lid.tilt = lerp(lid.tilt, 0, k * .2); apply(); }, ease.inOut);
-    // 2) lid rises straight up, then drifts away and fades
-    const z0 = lid.z, t0 = lid.tilt;
+    const rx0 = pose.rx, rz0 = pose.rz, tilt0 = lid.tilt;
+    await tween(T.turn, k => { pose.rx = lerp(rx0, POSE1.rx, k); pose.rz = lerp(rz0, POSE1.rz, k); lid.tilt = lerp(tilt0, 0, k); apply(); }, ease.inOut);
+    // 2) lid lifts straight up and drifts away; the base dissolves as the lid clears it
+    const z0 = lid.z;
     await tween(T.lidLift, (k, t) => {
       lid.z = lerp(z0, BOX.H * 2.8, ease.inOut(Math.min(1, t * 1.15)));
-      lid.tilt = lerp(t0, 0, Math.min(1, t * 2));
       lid.y = lerp(0, -BOX.L * .55, ease.in(clamp((t - .35) / .65, 0, 1)));
       lid.op = 1 - ease.inOut(clamp((t - .5) / .5, 0, 1));
+      packOp = 1 - ease.inOut(clamp((t - .3) / .7, 0, 1));
       apply();
     }, ease.linear);
-    // 3) tray and iPod are revealed
-    await wait(T.reveal);
-    // 4) iPod lifts out of the tray
-    const pz0 = pod.z, rise = BOX.H * .95 * u, rxA = pose.rx;
-    await tween(T.podRise, k => { pod.z = pz0 + rise * k; pod.sideOp = clamp(k * 3, 0, 1); pose.rx = lerp(rxA, 14, k); apply(); }, ease.inOut);
-    // 5) packaging fades away
-    await tween(T.packFade, k => { packOp = 1 - k; apply(); }, ease.inOut);
-    // 6) iPod comes to the exact spot of the live player (rx→0 so the projection is a pure scale)
-    const target = window.App.livePod.getBoundingClientRect();
-    const piv = BOX.H * BOX.pivot * u;
-    const s = target.width / podW;
-    const zEff = P * (1 - 1 / s);                     // depth that gives that scale
-    const dx = target.left + target.width / 2 - innerWidth / 2;
-    const dy = target.top + target.height / 2 - cy;
-    const end = { x: dx / s, y: dy / s, z: zEff + piv };
-    const st = { x: pod.x, y: pod.y, z: pod.z, rx: pose.rx };
-    await tween(T.podToCenter, k => {
-      pose.rx = lerp(st.rx, 0, k);
-      pod.x = lerp(st.x, end.x, k); pod.y = lerp(st.y, end.y, k); pod.z = lerp(st.z, end.z, k);
-      pod.sideOp = 1 - ease.in(k);
-      apply();
-    }, ease.inOut);
+    // 3) make sure nothing of the package is left before the iPod appears
+    packOp = 0; lid.op = 0; apply();
+    await tween(T.packFade, k => { $('#cam').style.opacity = 1 - k; }, ease.out);
+    $('#cam').style.visibility = 'hidden';
     return finish(false);
   }
 
@@ -364,7 +305,6 @@ window.Package = (() => {
   async function show() {
     flat = !(window.CSS && CSS.supports && (CSS.supports('transform-style', 'preserve-3d') || CSS.supports('-webkit-transform-style', 'preserve-3d')));
     if (flat) document.body.classList.add('flat');
-    liveCloneAspect = (() => { const r = window.App.livePod.getBoundingClientRect(); return r.width / r.height || .6; })();
     $('#knockHint').textContent = C.copy.knockHint;
     packOp = 0;
     document.body.classList.add('is-package');   // must be visible to measure
@@ -392,6 +332,7 @@ window.Package = (() => {
     if (window.visualViewport) visualViewport.removeEventListener('resize', layout);
     document.body.classList.remove('is-package', 'is-unboxing');
     $('#cam').innerHTML = '';
+    $('#cam').style.visibility = '';
   }
 
   return { show, teardown, knockSound };

@@ -5,6 +5,9 @@
    ════════════════════════════════════════════════════════════════ */
 window.CONFIG = {
 
+  // 배포 버전 — 브라우저 콘솔과 <meta name="build">에서 확인할 수 있습니다
+  build: '20261213-3',
+
   /* ───── 문구 ───── */
   copy: {
     pageTitle: 'Merry Christmas.',
@@ -72,7 +75,7 @@ window.CONFIG = {
 
   /* ───── 패키지 이미지 ───── */
   assets: {
-    lidTop: 'assets/package/lid-top.jpg',          // 뚜껑 윗면 인쇄 (Snow on Fifth Avenue가 들어간 iPod 이미지)
+    lidTop: 'assets/package/lid-top.jpg?v=20261213-3',          // 뚜껑 윗면 인쇄 (Snow on Fifth Avenue가 들어간 iPod 이미지)
     hardware: 'assets/hardware/ipod-classic-silver.png'
   },
 
@@ -97,11 +100,9 @@ window.CONFIG = {
     shake: 420,          // 첫 노크 흔들림
     lidPeek: 520,        // 두 번째 노크: 뚜껑 살짝 들림
     turn: 1300,          // 언박싱 1: 박스가 정면 쪽으로 회전
-    lidLift: 1700,       // 2: 뚜껑이 위로 분리
-    reveal: 600,         // 3: 트레이와 iPod 노출 후 잠시 멈춤
-    podRise: 1300,       // 4: iPod이 올라옴
-    packFade: 800,       // 5: 패키지가 사라짐
-    podToCenter: 900,    // 6: iPod이 플레이어 위치로 이동
+    lidLift: 1700,       // 2: 뚜껑이 위로 분리되고 박스가 사라짐
+    packFade: 350,       // 3: 박스가 완전히 사라지는 마무리 (이후에만 iPod 등장)
+    podIn: 900,          // 4: 실제 iPod이 제자리에 나타남
     uiIn: 800,           // 7: 카피와 안내 문구 등장
     letterCueDelay: 6000 // 음악 재생 후 편지 안내가 나타나기까지
   }

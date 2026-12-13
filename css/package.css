@@ -18,7 +18,7 @@ body.is-package #package,body.is-unboxing #package{display:block}
 #cam .wall::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.05) 100%)}
 #cam .inner::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.10),rgba(0,0,0,0) 85%)}
 
-#cam .lid-top{background:#fbfbfa url(../assets/package/lid-top.jpg) center/100% 100% no-repeat}
+#cam .lid-top{background:#fbfbfa url(../assets/package/lid-top.jpg?v=20261213-3) center/100% 100% no-repeat}
 /* the cut edge where lid meets the base */
 #cam .lid-wall{box-shadow:inset 0 -1px 0 rgba(0,0,0,.10)}
 #cam .base-wall{background-color:#f4f4f2}
@@ -30,10 +30,8 @@ body.is-package #package,body.is-unboxing #package{display:block}
 #cam .badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font-family:var(--latin);font-weight:400;white-space:nowrap;
   color:#a7a9ac;border:1px solid #c3c5c8;border-radius:.35em;padding:.18em .5em .14em;line-height:1}
 
-/* inner tray with the iPod recess */
+/* inner tray */
 #cam .tray{background-color:#fdfdfc}
-#cam .recess{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:9%/5.5%;
-  box-shadow:inset 0 1px 4px rgba(0,0,0,.22),inset 0 0 0 1px rgba(0,0,0,.05),0 1px 0 rgba(255,255,255,.9)}
 #cam .rim{background:#ffffff}
 
 /* floor shadow */
@@ -42,16 +40,6 @@ body.is-package #package,body.is-unboxing #package{display:block}
 #cam .floor i{position:absolute;inset:0;border-radius:3%}
 #cam .floor .amb{box-shadow:0 0 calc(var(--u)*22) calc(var(--u)*6) rgba(0,0,0,.13)}
 #cam .floor .ctc{box-shadow:0 0 calc(var(--u)*3) calc(var(--u)*.6) rgba(0,0,0,.22)}
-
-/* the iPod in the box: an exact clone of the live player (same hardware, A or B) */
-#cam .pod-side{background:linear-gradient(90deg,#b9bcc0,#dcdee1 25%,#eceef0 50%,#d8dbde 75%,#b4b7bb);cursor:default}
-#cam .pod-side::after{background:rgba(10,12,16,calc(var(--sh,0) * .5))}
-#cam #pod.pod-clone,#cam .pod-clone{position:absolute;left:0;top:0;margin:0;transform-origin:50% 50%;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.pod-clone::before{display:none!important}
-
-/* screen off while boxed; the live player's screen "powers on" after the hand-off */
-.lcd-off{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(162deg,rgba(255,255,255,.10) 0,rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 41%),linear-gradient(180deg,#1a1b1d,#0c0c0d)}
 
 /* hint under the box */
 .knock-hint{position:absolute;left:0;right:0;top:var(--hintY,76%);margin:0;text-align:center;font:400 clamp(14px,3.8vw,15px)/1.4 var(--ko);letter-spacing:-.015em;color:#6e6e73;opacity:0;pointer-events:none}
