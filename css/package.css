@@ -1,0 +1,60 @@
+/* ───────── Scene 02–04 · Package · Knock · 3D Unboxing ─────────
+   Pure CSS 3D (no WebGL, no library): every face is a div placed by js/package.js. */
+#package{position:fixed;inset:0;z-index:20;display:none;touch-action:none;-webkit-user-select:none;user-select:none}
+body.is-package #package,body.is-unboxing #package{display:block}
+
+#stage{position:absolute;inset:0;perspective:var(--persp,1600px);perspective-origin:50% var(--cy,46%);overflow:hidden}
+#cam{position:absolute;left:50%;top:var(--cy,46%);width:0;height:0;transform-style:preserve-3d;opacity:1}
+#cam .g{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+
+/* faces */
+#cam .f{position:absolute;left:0;top:0;transform-origin:50% 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  background-color:#fbfbfa;cursor:pointer}
+/* matte paper fibre */
+#cam .paper{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .45 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");background-size:120px 120px;background-blend-mode:multiply}
+/* lighting: --sh is set per frame from the face's real orientation */
+#cam .f::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(18,20,24,var(--sh,0))}
+/* walls get a touch of ambient occlusion toward the table */
+#cam .wall::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.05) 100%)}
+#cam .inner::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.10),rgba(0,0,0,0) 85%)}
+
+#cam .lid-top{background:#fbfbfa url(../assets/package/lid-top.jpg) center/100% 100% no-repeat}
+/* the cut edge where lid meets the base */
+#cam .lid-wall{box-shadow:inset 0 -1px 0 rgba(0,0,0,.10)}
+#cam .base-wall{background-color:#f4f4f2}
+
+/* printed side text (silver ink) */
+#cam .side-print{position:absolute;left:14%;bottom:20%;font-family:var(--latin);font-weight:300;letter-spacing:-.02em;line-height:1;white-space:nowrap;
+  color:#b4b6b9;background:linear-gradient(180deg,#c9cbce,#9c9ea2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#cam .badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font-family:var(--latin);font-weight:400;white-space:nowrap;
+  color:#a7a9ac;border:1px solid #c3c5c8;border-radius:.35em;padding:.18em .5em .14em;line-height:1}
+
+/* inner tray with the iPod recess */
+#cam .tray{background-color:#fdfdfc}
+#cam .recess{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:9%/5.5%;
+  box-shadow:inset 0 1px 4px rgba(0,0,0,.22),inset 0 0 0 1px rgba(0,0,0,.05),0 1px 0 rgba(255,255,255,.9)}
+#cam .rim{background:#ffffff}
+
+/* floor shadow */
+#cam .floor{background:transparent!important;overflow:visible;cursor:default;pointer-events:none}
+#cam .floor::after{display:none}
+#cam .floor i{position:absolute;inset:0;border-radius:3%}
+#cam .floor .amb{box-shadow:0 0 calc(var(--u)*22) calc(var(--u)*6) rgba(0,0,0,.13)}
+#cam .floor .ctc{box-shadow:0 0 calc(var(--u)*3) calc(var(--u)*.6) rgba(0,0,0,.22)}
+
+/* the iPod in the box: an exact clone of the live player (same hardware, A or B) */
+#cam .pod-side{background:linear-gradient(90deg,#b9bcc0,#dcdee1 25%,#eceef0 50%,#d8dbde 75%,#b4b7bb);cursor:default}
+#cam .pod-side::after{background:rgba(10,12,16,calc(var(--sh,0) * .5))}
+#cam #pod.pod-clone,#cam .pod-clone{position:absolute;left:0;top:0;margin:0;transform-origin:50% 50%;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pod-clone::before{display:none!important}
+
+/* screen off while boxed; the live player's screen "powers on" after the hand-off */
+.lcd-off{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(162deg,rgba(255,255,255,.10) 0,rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 41%),linear-gradient(180deg,#1a1b1d,#0c0c0d)}
+
+/* hint under the box */
+.knock-hint{position:absolute;left:0;right:0;top:var(--hintY,76%);margin:0;text-align:center;font:400 13px/1.4 var(--ko);letter-spacing:-.01em;color:var(--mute);opacity:0;pointer-events:none}
+
+/* fallback when CSS 3D is unavailable: show the lid as a flat print */
+body.flat #cam .f{display:none}
+body.flat #cam .f.lid-top{display:block;transform:translate(-50%,-50%)!important;box-shadow:0 18px 40px -18px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.04)}

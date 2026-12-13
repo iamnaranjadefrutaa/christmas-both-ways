@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Christmas, Both Ways.</title>
+<meta name="claude:search" content="A minimal, faithful rendering of a classic white click-wheel music player on a warm off-white background. Turn the grey wheel to choose between a winter Christmas album from New York and a summer Christmas album from Sydney, then press the centre button to play. The pale blue screen shows a classic Now Playing view with cover, track info and progress bar.">
+<style>
+:root{color-scheme:light;--bg:#f2f1ee;--ink:#1d1d1f;--mute:#86868b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none;touch-action:manipulation}
+img{-webkit-touch-callout:none;-webkit-user-drag:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,40px);padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px)}
+header{text-align:center}
+h1{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+header p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.hint{margin:0;font-size:12px;color:var(--mute);text-align:center;display:flex;align-items:center;gap:8px}
+.hint svg{width:15px;height:15px;flex:none}
+</style>
+<div id="app">
+<header>
+  <h1>Christmas, Both Ways.</h1>
+  <p>Two hemispheres. Two seasons. One Christmas.</p>
+</header>
+
+<style>
+#pod{--W:min(296px,72vw,calc((100svh - 200px)*.59));width:var(--W);aspect-ratio:59/100;container-type:inline-size;position:relative;border-radius:7cqw;touch-action:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/80px 80px,
+  linear-gradient(180deg,rgba(255,255,255,.28) 0,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 82%,rgba(0,0,0,.10) 100%),
+  linear-gradient(90deg,#8d9094 0,#b4b7bb 2.2%,#cdd0d3 8%,#d9dbde 22%,#dfe1e3 50%,#d7d9dc 78%,#cbced1 92%,#b1b4b8 97.8%,#8a8d91 100%);
+ background-blend-mode:soft-light,normal,normal;
+ box-shadow:inset 0 0 0 .5px rgba(0,0,0,.35),inset 0 .4cqw .3cqw -.2cqw rgba(255,255,255,.75),inset 0 -.5cqw .6cqw -.3cqw rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.12),0 26px 44px -26px rgba(0,0,0,.32)}
+#pod::before{content:"";position:absolute;left:10%;right:10%;top:calc(100% - 2cqw);height:7cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.24),rgba(0,0,0,0));filter:blur(2px);z-index:-1}
+#bezel{position:absolute;z-index:1;left:7.5cqw;right:7.5cqw;top:7.6cqw;aspect-ratio:4/3;border-radius:1.2cqw;background:#0d0d0e;padding:1.7cqw 1.6cqw;
+ box-shadow:0 0 0 .5px rgba(0,0,0,.5),0 .3cqw .2cqw -.15cqw rgba(255,255,255,.55),inset 0 .25cqw .5cqw rgba(0,0,0,.8)}
+#bezel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(162deg,rgba(255,255,255,.10) 0,rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 41%)}
+#lcd{height:100%;border-radius:.5cqw;overflow:hidden;position:relative;background:#e6f1fa;color:#1a1a1a;font:500 4.6cqw/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+#lcd::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 .7cqw 1cqw -.5cqw rgba(0,0,0,.35),inset 0 0 .4cqw rgba(0,0,0,.18)}
+.bar{flex:none;height:8cqw;display:flex;align-items:center;gap:1.6cqw;padding:0 2.2cqw;background:linear-gradient(180deg,#f6f9fb,#d9e2ea);border-bottom:1px solid #a9b4be}
+.bar b{flex:1;text-align:center;font-weight:600;font-size:4.2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+#st{width:4.4cqw;height:4cqw;display:grid;place-items:center;flex:none}
+#st svg{width:3.2cqw;height:3.2cqw}
+.bat{flex:none;width:6.8cqw;height:3.2cqw;border:.35cqw solid #6b737a;border-radius:.5cqw;padding:.3cqw;position:relative;margin-right:.6cqw}
+.bat::before{content:"";display:block;height:100%;background:#4cb82a;border-radius:.15cqw}
+.bat::after{content:"";position:absolute;right:-1cqw;top:.55cqw;width:.6cqw;height:1.3cqw;background:#6b737a;border-radius:0 .2cqw .2cqw 0}
+#view{flex:1;position:relative;overflow:hidden}
+.menu{list-style:none;margin:0;padding:0}
+.menu li{height:8.4cqw;display:flex;align-items:center;padding:0 2.4cqw 0 3cqw;white-space:nowrap;font-weight:600;font-size:4.3cqw}
+.menu li span{flex:1;overflow:hidden;text-overflow:ellipsis}
+.menu li i{font-style:normal;margin-left:1.5cqw;color:#7d8790}
+.menu li.on{background:linear-gradient(180deg,#6fb3ee,#2e7fd3);color:#fff}
+.menu li.on i{color:#fff}
+.np{padding:2.6cqw 3.4cqw 2.4cqw;height:100%;display:flex;flex-direction:column}
+.np .of{font-size:4.2cqw;font-weight:600}
+.np .row{display:flex;gap:3.4cqw;align-items:flex-start;margin-top:2.4cqw}
+.np .cv{flex:none;width:29cqw;aspect-ratio:1;background:#d9dde1;overflow:hidden}
+.np .cv img{width:100%;height:100%;display:block;object-fit:contain}
+.np .tx{display:flex;flex-direction:column;gap:2.2cqw;padding-top:1.4cqw;overflow:hidden}
+.np .tx div{font-weight:600;font-size:4.2cqw;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.01em}
+.np .tx div+div{-webkit-line-clamp:1}
+.prog{height:3.4cqw;border:1px solid #8f98a0;background:#fff;position:relative;margin-top:auto}
+.prog b{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#86c0ef,#3a86d4);width:0}
+.prog .dia{position:absolute;top:50%;width:2.8cqw;height:2.8cqw;background:#3a86d4;transform:translate(-50%,-50%) rotate(45deg);display:none}
+.prog.scrub b{opacity:0}.prog.scrub .dia{display:block}
+.tm{display:flex;justify-content:space-between;font-size:4cqw;font-weight:600;margin-top:1.6cqw}
+#wheel{position:absolute;z-index:1;left:50%;top:91cqw;width:62cqw;height:62cqw;transform:translateX(-50%);border-radius:50%;touch-action:none;cursor:grab;
+ background:linear-gradient(180deg,#f8f8f7,#efefee);
+ box-shadow:0 0 0 .5px rgba(0,0,0,.22),inset 0 .25cqw .35cqw rgba(0,0,0,.07),0 .2cqw .1cqw -.05cqw rgba(255,255,255,.6)}
+#wheel .lb{position:absolute;color:#a6a9ad;font:700 4.2cqw/1 "Helvetica Neue",Helvetica,Arial,sans-serif;pointer-events:none;display:flex}
+#wheel .lb svg{width:6.4cqw;height:3.6cqw;fill:#a6a9ad}
+.lm{top:5cqw;left:50%;transform:translateX(-50%)}
+.lp{left:4.6cqw;top:50%;transform:translateY(-50%)}
+.ln{right:4.6cqw;top:50%;transform:translateY(-50%)}
+.lpp{bottom:4.6cqw;left:50%;transform:translateX(-50%)}
+#ctr{position:absolute;left:50%;top:50%;width:22.3cqw;height:22.3cqw;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;cursor:pointer;outline:none;-webkit-appearance:none;appearance:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/80px 80px,linear-gradient(180deg,#e3e5e7 0,#d2d5d8 55%,#c6c9cc 100%);background-blend-mode:soft-light,normal;
+ box-shadow:0 0 0 .3cqw rgba(60,62,66,.28),0 0 0 .5cqw rgba(255,255,255,.55),inset 0 .25cqw .2cqw rgba(255,255,255,.7),inset 0 -.3cqw .5cqw rgba(0,0,0,.10)}
+#ctr:active{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/80px 80px,linear-gradient(180deg,#cfd2d5,#dadcdf);box-shadow:0 0 0 .3cqw rgba(60,62,66,.32),0 0 0 .5cqw rgba(255,255,255,.5),inset 0 .3cqw .5cqw rgba(0,0,0,.14)}
+
+/* ───── Version B: PNG hardware (dev switch: add #b to the URL; #a or no hash = Version A) ───── */
+.vb #pod{--W:min(296px,72vw,calc((100svh - 200px)*.6087));aspect-ratio:868/1426;border-radius:0;box-shadow:none;background:url("assets/hardware/ipod-classic-silver.png") 0 0/100% 100% no-repeat}
+.vb #pod::before{top:calc(100% - 3cqw)}
+.vb #bezel{left:9.56cqw;right:auto;top:10.48cqw;width:80.76cqw;height:60.25cqw;aspect-ratio:auto;padding:0;background:#e6f1fa;border-radius:.4cqw;box-shadow:none}
+.vb #bezel::after{background:linear-gradient(162deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 41%)}
+.vb #lcd{border-radius:.4cqw}
+.vb #wheel{left:49.83cqw;top:85.49cqw;width:59.91cqw;height:59.91cqw;background:none;box-shadow:none}
+.vb #wheel .lb{visibility:hidden}
+.vb #ctr{width:21.9cqw;height:21.9cqw;background:none;box-shadow:none}
+.vb #ctr:active{background:rgba(0,0,0,.07);box-shadow:none}
+</style>
+<div id="pod" aria-label="Music player">
+  <div id="bezel"><div id="lcd">
+    <div class="bar"><span id="st"></span><b id="ttl">Christmas</b><i class="bat"></i></div>
+    <div id="view"></div>
+  </div></div>
+  <div id="wheel" role="group" aria-label="Click wheel">
+    <span class="lb lm">MENU</span>
+    <span class="lb lp"><svg viewBox="0 0 28 16"><rect x="1" y="2" width="2.4" height="12"/><path d="M14 2v12L4 8zM25 2v12L15 8z"/></svg></span>
+    <span class="lb ln"><svg viewBox="0 0 28 16"><path d="M3 2v12l10-6zM14 2v12l10-6z"/><rect x="24.6" y="2" width="2.4" height="12"/></svg></span>
+    <span class="lb lpp"><svg viewBox="0 0 28 16"><path d="M3 2v12l10-6z"/><rect x="16" y="2" width="3" height="12"/><rect x="22" y="2" width="3" height="12"/></svg></span>
+    <button id="ctr" aria-label="Select"></button>
+  </div>
+</div>
+
+<p class="hint"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 8.6A5.3 5.3 0 1 1 11.5 3.4"/><path d="M11.8 1.2l-.2 2.4 2.4.3"/></svg>휠을 돌려 선택 · 가운데 버튼으로 재생</p>
+</div>
+
+<script>
+{
+/* ───────── Album & track config ─────────
+   Final assets: drop files at these paths (or edit the paths).
+   src   → MP3 audio. Replace the file under the same name; track length is read from the file itself.
+   cover → square PNG album cover in assets/covers/ */
+const ALBUMS=[
+ {title:'Winter Christmas in New York',short:'New York',tracks:[
+  {t:'Snow on Fifth Avenue',src:'audio/ny-1.mp3',cover:'assets/covers/snow-on-fifth-avenue.png'},
+  {t:'The Snow Came Down on Madison',src:'audio/ny-2.mp3',cover:'assets/covers/the-snow-came-down-on-madison.png'}]},
+ {title:'Summer Christmas in Sydney',short:'Sydney',tracks:[
+  {t:'Santa Girls in the Summer Sun',src:'audio/au-1.mp3',cover:'assets/covers/santa-girls-in-the-summer-sun.png'},
+  {t:'Run This Christmas Show',src:'audio/au-2.mp3',cover:'assets/covers/run-this-christmas-show.png'}]}];
+const ARTIST='Christmas, Both Ways';
+const ALL=ALBUMS.flatMap((a,ai)=>a.tracks.map((t,ti)=>({...t,ai,ti})));
+/* Track lengths come from each MP3's own metadata (no hard-coded durations). */
+const DUR=ALL.map(()=>NaN);
+ALL.forEach((t,i)=>{const m=new Audio();m.preload='metadata';m.addEventListener('loadedmetadata',()=>{if(isFinite(m.duration))DUR[i]=m.duration},{once:true});m.src=t.src});
+const PRE=ALL.map(t=>{const i=new Image();i.decoding="async";i.src=t.cover;return i});
+
+/* ───────── Player state ───────── */
+const $=s=>document.querySelector(s);
+const view=$('#view'),ttl=$('#ttl'),st=$('#st'),ctr=$('#ctr'),wheel=$('#wheel');
+const audio=new Audio();audio.preload='auto';
+let cur=-1,stack=[],scrubT=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>{if(!isFinite(s))return '--:--';s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const ICON={play:'<svg viewBox="0 0 10 10"><path d="M1 0v10l9-5z" fill="#2e7fd3"/></svg>',pause:'<svg viewBox="0 0 10 10"><rect x="1" width="3" height="10" fill="#2e7fd3"/><rect x="6" width="3" height="10" fill="#2e7fd3"/></svg>'};
+
+function rootMenu(){const it=ALBUMS.map((a,i)=>({label:a.title,go:()=>push(albumMenu(i))}));
+ it.push({label:'Play All',go:()=>{play(0);push({type:'np'})}});
+ return {type:'menu',title:'Christmas',items:it,sel:0,dyn:true}}
+function albumMenu(ai){const a=ALBUMS[ai];return {type:'menu',title:a.short,sel:0,items:a.tracks.map((t,ti)=>({label:t.t,go:()=>{play(ALL.findIndex(x=>x.ai===ai&&x.ti===ti));push({type:'np'})}}))}}
+const top=()=>stack[stack.length-1];
+function push(s){stack.push(s);render()}
+function back(){if(stack.length>1){stack.pop();render()}}
+function itemsOf(s){if(!s.dyn)return s.items;const it=[...s.items];if(cur>=0)it.push({label:'Now Playing',go:()=>push({type:'np'})});return it}
+
+function render(){const s=top();
+ if(s.type==='menu'){ttl.textContent=s.title;const it=itemsOf(s);s.sel=Math.min(s.sel,it.length-1);
+  const rows=6,start=Math.max(0,Math.min(s.sel-rows+1,it.length-rows));
+  view.innerHTML='<ul class="menu">'+it.slice(start,start+rows).map((x,i)=>`<li class="${i+start===s.sel?'on':''}"><span>${esc(x.label)}</span><i>›</i></li>`).join('')+'</ul>';
+ }else{const t=ALL[cur],a=ALBUMS[t.ai];ttl.textContent=a.title;
+  view.innerHTML=`<div class="np"><div class="of">${t.ti+1} of ${a.tracks.length}</div><div class="row"><div class="cv"><img alt="" src="${esc(t.cover)}" onerror="this.remove()"></div><div class="tx"><div>${esc(t.t)}</div><div>${esc(ARTIST)}</div><div>${esc(a.short)}</div></div></div><div class="prog"><b></b><i class="dia"></i></div><div class="tm"><span class="el">0:00</span><span class="rm">-${fmt(len())}</span></div></div>`;
+  tick()}
+ status()}
+function status(){st.innerHTML=cur<0?'':(audio.paused?ICON.pause:ICON.play)}
+function len(){return isFinite(audio.duration)&&audio.duration?audio.duration:DUR[cur]}
+function tick(){const s=top();if(!s||s.type!=='np')return;const d=len(),c=audio.currentTime||0;
+ const p=view.querySelector('.prog');if(!p)return;const pc=isFinite(d)&&d?Math.min(100,c/d*100):0;p.querySelector('b').style.width=pc+'%';p.querySelector('.dia').style.left=pc+'%';p.classList.toggle('scrub',Date.now()<scrubT);
+ view.querySelector('.el').textContent=fmt(c);view.querySelector('.rm').textContent=isFinite(d)?'-'+fmt(d-c):'--:--'}
+(function loop(){tick();requestAnimationFrame(loop)})();
+
+function meta(){try{if(!('mediaSession' in navigator)||cur<0)return;const t=ALL[cur];navigator.mediaSession.metadata=new MediaMetadata({title:t.t,artist:ARTIST,album:ALBUMS[t.ai].title,artwork:[{src:new URL(t.cover,location.href).href,sizes:'1254x1254',type:'image/png'}]})}catch(e){}}
+try{navigator.mediaSession.setActionHandler('nexttrack',()=>skip(1));navigator.mediaSession.setActionHandler('previoustrack',()=>skip(-1))}catch(e){}
+function play(i){if(i!==cur){cur=i;audio.src=ALL[i].src}meta();audio.currentTime=0;audio.play().catch(()=>{});status()}
+function toggle(){if(cur<0){play(0);push({type:'np'});return}audio.paused?audio.play().catch(()=>{}):audio.pause()}
+function skip(d){if(cur<0)return;if(d<0&&audio.currentTime>3){audio.currentTime=0;return}cur=(cur+d+ALL.length)%ALL.length;audio.src=ALL[cur].src;meta();audio.play().catch(()=>{});if(top().type==='np')render();else status()}
+audio.addEventListener('play',status);audio.addEventListener('pause',status);
+audio.addEventListener('ended',()=>skip(1));
+audio.addEventListener('loadedmetadata',()=>{if(isFinite(audio.duration))DUR[cur]=audio.duration});audio.playsInline=true;audio.setAttribute('playsinline','');
+
+/* ───────── Click feel ───────── */
+let ac;function click(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const n=ac.sampleRate*.006,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.3;s.buffer=b;s.connect(g).connect(ac.destination);s.start()}catch(e){}}
+
+function scroll(d){const s=top();
+ if(s.type==='menu'){const n=itemsOf(s).length,v=Math.max(0,Math.min(n-1,s.sel+d));if(v!==s.sel){s.sel=v;click();render()}}
+ else if(cur>=0){const dd=len();if(!isFinite(dd))return;audio.currentTime=Math.max(0,Math.min(dd-.2,audio.currentTime+d*2));scrubT=Date.now()+1200;click()}}
+function select(){const s=top();click();if(s.type==='menu'){const it=itemsOf(s)[s.sel];it&&it.go()}else toggle()}
+
+/* ───────── Wheel gestures ───────── */
+const STEP=26;let drag=null;
+const ang=e=>{const r=wheel.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
+wheel.addEventListener('pointerdown',e=>{if(e.target===ctr)return;e.preventDefault();wheel.setPointerCapture(e.pointerId);const a=ang(e);drag={a,a0:a,acc:0,mv:0}});
+wheel.addEventListener('pointermove',e=>{if(!drag)return;const a=ang(e);let d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;drag.a=a;drag.acc+=d;drag.mv+=Math.abs(d);
+ const m=top().type==='menu'?-1:1;while(drag.acc>=STEP){drag.acc-=STEP;scroll(m)}while(drag.acc<=-STEP){drag.acc+=STEP;scroll(-m)}});
+wheel.addEventListener('pointerup',()=>{if(!drag)return;const {a0,mv}=drag;drag=null;if(mv>12)return;click();
+ if(a0>-135&&a0<-45)back();else if(a0>=-45&&a0<=45)skip(1);else if(a0>45&&a0<135)toggle();else skip(-1)});
+wheel.addEventListener('pointercancel',()=>drag=null);
+for(const ev of ['touchstart','touchmove'])$('#pod').addEventListener(ev,e=>{if(e.target!==ctr)e.preventDefault()},{passive:false});
+wheel.addEventListener('contextmenu',e=>e.preventDefault());
+ctr.addEventListener('click',select);
+addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowDown'){scroll(1);e.preventDefault()}else if(k==='ArrowUp'){scroll(-1);e.preventDefault()}else if(k==='Enter'){select();e.preventDefault()}else if(k==='Escape'||k==='Backspace'){back();e.preventDefault()}else if(k===' '){toggle();e.preventDefault()}else if(k==='ArrowRight')skip(1);else if(k==='ArrowLeft')skip(-1)});
+
+
+/* ───────── Dev-only hardware version switch (no visible UI) ─────────
+   #b → Version B (PNG hardware) · #a or no hash → Version A (CSS hardware) */
+const ver=()=>document.body.classList.toggle('vb',location.hash==='#b');
+addEventListener('hashchange',ver);ver();
+new Image().src='assets/hardware/ipod-classic-silver.png';
+
+stack=[rootMenu()];render();
+}
+</script>
+</body>
+</html>

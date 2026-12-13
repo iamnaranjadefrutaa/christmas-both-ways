@@ -1,0 +1,25 @@
+/* ── Fonts ──────────────────────────────────────────────
+   Latin: Myriad Pro if the device already has it, otherwise Source Sans 3 (Adobe, OFL — a free Myriad-family humanist sans, self-hosted).
+   Korean: Apple SD Gothic Neo on Apple devices → Pretendard (CDN) → system. */
+@font-face{font-family:"Source Sans 3 Web";font-weight:300;font-style:normal;font-display:swap;src:url(../assets/fonts/source-sans-3-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3 Web";font-weight:400;font-style:normal;font-display:swap;src:url(../assets/fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3 Web";font-weight:600;font-style:normal;font-display:swap;src:url(../assets/fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --ink:#1d1d1f; --mute:#86868b; --faint:#a1a1a6;
+  --latin:"Myriad Pro","Myriad Set Pro","Source Sans 3 Web","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ko:"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Source Sans 3 Web","Helvetica Neue","Noto Sans KR","Malgun Gothic",sans-serif;
+  --mix:"Myriad Pro","Myriad Set Pro","Source Sans 3 Web","Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Helvetica Neue","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overscroll-behavior:none;touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--ko);overflow-x:hidden;user-select:none;-webkit-user-select:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{-webkit-touch-callout:none;-webkit-user-drag:none}
+
+/* While the intro / box are on screen nothing scrolls. */
+html.lock,html.lock body{height:100%;overflow:hidden}
+
+/* Player stays laid out (so the iPod can fly to its exact spot) but hidden until the unboxing hands over. */
+body:not(.is-player) #page{visibility:hidden}
+body.is-player #page{visibility:visible}

@@ -1,0 +1,37 @@
+/* ───────── Scene 05–06 · page around the player (player hardware itself is untouched in player/player.css) ───────── */
+
+/* Player screen: first viewport. The page scrolls below it to the letter. */
+#app{height:auto;min-height:100vh;min-height:100svh}
+/* Same responsive formula as the original, with room for the Korean copy and two-line hint + safe areas. */
+#pod{--W:min(296px,72vw,calc((100svh - 236px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.59))}
+.vb #pod{--W:min(296px,72vw,calc((100svh - 236px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.6087))}
+
+#app header h1{font-family:var(--mix);font-size:clamp(20px,5.6vw,24px);font-weight:600;letter-spacing:-.025em;line-height:1.25;color:var(--ink)}
+#app header p{font-family:var(--mix);margin-top:6px;font-size:14px;font-weight:400;letter-spacing:-.01em;color:var(--mute)}
+
+/* hint: wheel guide, later replaced by the letter cue */
+.hint{font-family:var(--ko);font-size:12.5px;letter-spacing:-.01em;line-height:1.35;align-items:center;justify-content:center;position:relative;min-height:34px}
+.hint .hint-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left;transition:opacity .6s ease}
+.hint small{font-size:11.5px;color:var(--faint)}
+.hint .cue{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);align-items:center;text-align:center;opacity:0;pointer-events:none}
+.hint .cue::after{content:"";display:block;width:1px;height:14px;margin:6px auto 0;background:linear-gradient(180deg,var(--faint),rgba(161,161,166,0))}
+.hint.show-cue > svg,.hint.show-cue .hint-text:not(.cue){opacity:0}
+.hint.show-cue .cue{opacity:1}
+.hint > svg{transition:opacity .6s ease}
+.hint.cue-read .cue{opacity:0}
+
+/* ───────── Letter ───────── */
+#letter{padding:clamp(80px,16vh,160px) 28px clamp(72px,14vh,140px);display:flex;justify-content:center}
+.letter-inner{max-width:420px;text-align:center}
+#letter p{margin:0;font-family:var(--mix);font-size:clamp(17px,4.6vw,20px);font-weight:400;line-height:1.6;letter-spacing:-.02em;color:#3a3a3c}
+#letter p.strong{font-size:clamp(26px,7.4vw,34px);font-weight:600;line-height:1.3;letter-spacing:-.035em;color:var(--ink)}
+#letter p.gap{height:1.4em}
+#letter .ln{opacity:0;transform:translateY(14px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+#letter .ln.in{opacity:1;transform:none}
+
+/* ───────── Footer ───────── */
+#footer{padding:24px 24px calc(env(safe-area-inset-bottom) + 40px);text-align:center;border-top:1px solid #f0f0f2;margin:0 auto;max-width:520px}
+#footer p{margin:0;font-family:var(--mix);font-size:12px;line-height:1.7;color:var(--mute);letter-spacing:-.005em}
+#footer p.disc{margin-top:10px;font-size:10.5px;color:var(--faint)}
+
+@media (prefers-reduced-motion:reduce){#letter .ln{opacity:1;transform:none}}

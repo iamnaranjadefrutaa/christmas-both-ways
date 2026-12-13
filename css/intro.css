@@ -1,0 +1,21 @@
+/* ───────── Scene 01 · Christmas Intro ───────── */
+#intro{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;padding:0 24px;cursor:default}
+body:not(.is-intro) #intro{display:none}
+
+.intro-title{
+  margin:0;font-family:var(--latin);font-weight:400;
+  font-size:clamp(38px,10.4vw,76px);line-height:1;letter-spacing:-.028em;color:var(--ink);
+  white-space:nowrap;opacity:0;will-change:opacity,transform,filter;
+  font-kerning:normal;font-feature-settings:"kern","liga";
+}
+/* the hat sits on the final lowercase s */
+.hat-s{position:relative;display:inline-block}
+.hat-anchor{position:absolute;left:50%;top:.8em;width:0;height:0} /* top is set to the real baseline by intro.js */
+.hat-s .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+.hat{
+  position:absolute;
+  /* x-height of the font = top of the s; the fur brim overlaps it slightly, like it's really resting there */
+  bottom:calc(1ex - .1em);left:0;
+  width:.8em;height:auto;transform:translateX(-47%) rotate(-10deg);transform-origin:50% 92%;
+  overflow:visible;pointer-events:none;
+}
